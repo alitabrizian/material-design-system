@@ -24,6 +24,8 @@ import { PbButtonToggle } from './button-toggle';
   templateUrl: './button-toggle-group.html',
 })
 export class PbButtonToggleGroup extends PbValueAccessor<string | readonly string[] | null> {
+  /** Accessible name of the group, as Blazor's PBButtonToggleGroup.Label. */
+  readonly label = input<string>();
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly value = model<string | null>(null);
   readonly values = model<readonly string[]>([]);
