@@ -31,20 +31,26 @@
   --icon-button-glyph-scale: 0.8333;
   --icon-button-radius: 4px;
 
-  --icon-button-color-default: #4d4d4d;
-  --icon-button-color-press: #000000;
-  --icon-button-color-hover: #333333;
-  --icon-button-background-hover: #e6e6e6;
-  --icon-button-color-destructive: #eb2222;
-  --icon-button-background-destructive: #faf0f0;
-  --icon-button-color-disabled: #999999;
+  /* The same alias tokens the Colors page lists, so the icon buttons and the icon colors in a page cannot
+     drift apart; nothing here repeats a palette hex (src/color-tokens.css owns every value). */
+  --icon-button-color-default: var(--icon-state-default);
+  --icon-button-color-press: var(--icon-state-press);
+  --icon-button-color-hover: var(--icon-state-hover);
+  --icon-button-background-hover: var(--background-secondary-hover);
+  --icon-button-color-destructive: var(--icon-semantic-danger);
+  --icon-button-background-destructive: var(--background-subtle-red-default);
+  --icon-button-color-disabled: var(--icon-state-disable);
 
-  /* Selected, per product, as drawn in Figma: steps 500 and 50 of the product's palette. */
-  --icon-button-partobita-color-selected: var(--brand-partobita-500);
-  --icon-button-satima-color-selected: var(--brand-satima-500);
-  --icon-button-sarafid-color-selected: var(--brand-sarafeed-500);
-  --icon-button-sajaak-color-selected: var(--brand-sajaak-primary-500);
-  --icon-button-samasat-color-selected: var(--brand-samasat-500);
+  /* Selected, per product, as drawn in Figma: the product's selected icon color on its subtle background.
+     Satima and Sajaak icon buttons are the exception: their glyph uses the 700 step because the 500 step Figma
+     draws only reaches 1.83:1 and 2.03:1 on that background, below the 3:1 WCAG 1.4.11 asks of a UI icon (700
+     gives 4.00:1 and 4.79:1). The deviation stays on the icon-button Selected aliases; general selected icon
+     state keeps Figma's 500 value. It is recorded in tests/ui/figma/known-mismatches.json. */
+  --icon-button-partobita-color-selected: var(--icon-state-partobita-selected);
+  --icon-button-satima-color-selected: var(--brand-satima-700);
+  --icon-button-sarafid-color-selected: var(--icon-state-sarafeed-selected);
+  --icon-button-sajaak-color-selected: var(--brand-sajaak-primary-700);
+  --icon-button-samasat-color-selected: var(--icon-state-samasat-selected);
 
   /* The selected product's background uses --background-subtle-brand-default, generated per data-product
      from src/products.json (scripts/build-products.mts). */

@@ -8,18 +8,22 @@
     "tertiary are optional; Angular Material derives them from the primary seed when they are missing. 'dark' holds",
     "optional seeds for dark themes; without it the dark roles come from the same seeds. 'aliases' are extra",
     "data-product values that select the same brand. 'default' marks the brand of the PartoBita aliases when no",
-    "data-product is set (the Material roles then stay those of the data-theme)."
+    "data-product is set (the Material roles then stay those of the data-theme).",
+    "'iconSelectedStep' is the palette step the Selected icon aliases use when the default 500 does not reach",
+    "3:1 on the product's 50 background (WCAG 1.4.11); step 700 for Satima and Sajaak, whose 500 steps give",
+    "1.83:1 and 2.03:1."
   ],
   "products": [
     { "id": "partobita", "name": "Partobita", "default": true, "palette": "brand-partobita", "primary": "brand-partobita-500" },
-    { "id": "satima", "name": "Satima", "palette": "brand-satima", "primary": "brand-satima-500" },
+    { "id": "satima", "name": "Satima", "palette": "brand-satima", "primary": "brand-satima-500", "iconSelectedStep": 700 },
     { "id": "sarafeed", "name": "Sarafeed", "aliases": ["sarafid"], "palette": "brand-sarafeed", "primary": "brand-sarafeed-500" },
     {
       "id": "sajaak",
       "name": "Sajaak",
       "palette": "brand-sajaak-primary",
       "primary": "brand-sajaak-primary-500",
-      "secondary": "brand-sajaak-accent-500"
+      "secondary": "brand-sajaak-accent-500",
+      "iconSelectedStep": 700
     },
     { "id": "samasat", "name": "Samasat", "palette": "brand-samasat", "primary": "brand-samasat-500" }
   ]

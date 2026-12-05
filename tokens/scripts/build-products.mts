@@ -34,6 +34,8 @@ interface Product extends Seeds {
   default?: boolean;
   aliases?: string[];
   palette: string;
+  /** Step the Selected icon aliases use, when 500 does not reach 3:1 on the product's 50 background. */
+  iconSelectedStep?: number;
   dark?: Seeds;
 }
 
@@ -75,6 +77,10 @@ const ALIASES: [string, number][] = [
   ["--border-state-brand-selected", 500],
   ["--icon-button-color-selected", 500],
 ];
+
+// Only the icon-button alias may use a product-specific contrast step. The general selected icon state stays
+// at Figma's 500 step; iconSelectedStep is reserved for the button glyph on its subtle selected background.
+const SELECTED_ALIASES = new Set(["--icon-button-color-selected"]);
 
 type ThemeColor = {
   getColorPalettes(primary: string, secondary?: string, tertiary?: string): Record<string, unknown>;
@@ -155,7 +161,7 @@ export function buildProducts(
   const info: ProductInfo[] = [];
   for (const p of products) {
     const where = `src/products.json "${p.id}"`;
-    for (const step of new Set(ALIASES.map(([, s]) => s))) {
+    for (const step of new Set(ALIASES.map(([alias, s]) => (SELECTED_ALIASES.has(alias) ? (p.iconSelectedStep ?? s) : s)))) {
       if (!base.has(`--${p.palette}-${step}`)) fail(`${where}: palette --${p.palette}-${step} is not in src/color-tokens.css`);
     }
     const light = roles(p, where, "light");
@@ -164,7 +170,10 @@ export function buildProducts(
 
     css.push(`/* ${p.name}${p.default ? " (default brand)" : ""} */`);
     css.push(`${(p.default ? [":root", ...selectors] : selectors).join(",\n")} {`);
-    for (const [alias, step] of ALIASES) css.push(`  ${alias}: var(--${p.palette}-${step});`);
+    for (const [alias, step] of ALIASES) {
+      const selectedStep = SELECTED_ALIASES.has(alias) ? (p.iconSelectedStep ?? step) : step;
+      css.push(`  ${alias}: var(--${p.palette}-${selectedStep});`);
+    }
     // The default brand also sets the Material roles of a page with neither data-product nor data-theme, so an
     // app that sets no attribute gets its brand rather than the rose-red theme. A data-theme keeps its colors.
     const roleSelectors = p.default ? [":root:not([data-product]):not([data-theme])", ...selectors] : selectors;
