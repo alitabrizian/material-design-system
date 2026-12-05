@@ -370,6 +370,8 @@
   --icon-state-press: var(--gray-black);
   --icon-state-disable: var(--gray-500);
   --icon-state-partobita-selected: var(--brand-partobita-500);
+  /* Figma's value (step 500) for the generic state color; the icon-button Selected alias is the one
+     that deviates for contrast, see icon-tokens.css. */
   --icon-state-satima-selected: var(--brand-satima-500);
   --icon-state-sajaak-selected: var(--brand-sajaak-primary-500);
   --icon-state-samasat-selected: var(--brand-samasat-500);

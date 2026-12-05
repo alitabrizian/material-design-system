@@ -1,4 +1,5 @@
 <mat-button-toggle-group
+  [attr.aria-label]="label()"
   [multiple]="multiple()"
   [value]="multiple() ? values() : value()"
   [disabled]="isDisabled()"
