@@ -10,8 +10,8 @@
  *     light-dark(<light tone>, <dark tone>), so it follows the color-scheme the data-theme sets: the light themes
  *     get the light tones, the dark themes the dark ones. Neutral, surface and error roles stay the theme's.
  *   - the PartoBita brand aliases (--background-brand-*, --background-subtle-brand-*, --text-brand, --icon-brand,
- *     --icon-state-brand-selected, --border-brand-*, --border-state-brand-selected) and the icon-button Selected
- *     state, bound to the product's base palette in src/color-tokens.css.
+ *     --icon-state-brand-selected, --border-brand-* and --border-state-brand-selected), bound to the product's
+ *     base palette in src/color-tokens.css. Selected icon-button backgrounds use --background-subtle-brand-default.
  *
  * The default product's aliases are also set on :root, so a page with no data-product keeps the default brand
  * (and the Material roles of its data-theme). The selector also covers [data-product] [data-theme], so a nested
@@ -74,7 +74,6 @@ const ALIASES: [string, number][] = [
   ["--border-brand-press", 700],
   ["--border-state-brand-selected", 500],
   ["--icon-button-color-selected", 500],
-  ["--icon-button-background-selected", 50],
 ];
 
 type ThemeColor = {

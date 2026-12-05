@@ -41,16 +41,11 @@
 
   /* Selected, per product, as drawn in Figma: steps 500 and 50 of the product's palette. */
   --icon-button-partobita-color-selected: var(--brand-partobita-500);
-  --icon-button-partobita-background-selected: var(--brand-partobita-50);
   --icon-button-satima-color-selected: var(--brand-satima-500);
-  --icon-button-satima-background-selected: var(--brand-satima-50);
   --icon-button-sarafid-color-selected: var(--brand-sarafeed-500);
-  --icon-button-sarafid-background-selected: var(--brand-sarafeed-50);
   --icon-button-sajaak-color-selected: var(--brand-sajaak-primary-500);
-  --icon-button-sajaak-background-selected: var(--brand-sajaak-primary-50);
   --icon-button-samasat-color-selected: var(--brand-samasat-500);
-  --icon-button-samasat-background-selected: var(--brand-samasat-50);
 
-  /* The selected product's: --icon-button-color-selected and --icon-button-background-selected are
-     generated per data-product from src/products.json (scripts/build-products.mts), from the same steps. */
+  /* The selected product's background uses --background-subtle-brand-default, generated per data-product
+     from src/products.json (scripts/build-products.mts). */
 }
