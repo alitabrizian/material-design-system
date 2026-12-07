@@ -21,11 +21,11 @@
   /* Untitled UI line icons are drawn with a 2px stroke on the 24px grid (it scales with the icon). */
   --icon-stroke-width: 2px;
 
-  /* Product icon buttons: stroke width per size (Default, Press and Disable states), as drawn in Figma. */
-  --icon-button-stroke-width-16: 0.67px;
-  --icon-button-stroke-width-20: 0.83px;
+  /* Product icon buttons: stroke width per size (Default, Press and Disable states). */
+  --icon-button-stroke-width-16: 1px;
+  --icon-button-stroke-width-20: 1px;
   --icon-button-stroke-width-24: 1.5px;
-  --icon-button-stroke-width-32: 2.67px;
+  --icon-button-stroke-width-32: 2px;
   /* Stroke width of the 24px glyph in the Hover, Selected and Destructive states. */
   --icon-button-stroke-width-active: 1.25px;
   --icon-button-glyph-scale: 0.8333;
