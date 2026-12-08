@@ -15,7 +15,25 @@ internal static class DesignSystemJs
     private static readonly ConditionalWeakTable<IJSRuntime, Task<IJSObjectReference>> Modules = new();
 
     private static Task<IJSObjectReference> ModuleAsync(IJSRuntime js) =>
-        Modules.GetValue(js, runtime => runtime.InvokeAsync<IJSObjectReference>("import", ModulePath).AsTask());
+        Modules.GetValue(js, async runtime =>
+        {
+            try
+            {
+                return await runtime.InvokeAsync<IJSObjectReference>("import", ModulePath);
+            }
+            catch (JSDisconnectedException)
+            {
+                throw;
+            }
+            catch (InvalidOperationException)
+            {
+                throw;
+            }
+            catch (TaskCanceledException)
+            {
+                throw;
+            }
+        });
 
     public static async ValueTask InvokeVoidAsync(IJSRuntime js, string identifier, params object?[] args)
     {

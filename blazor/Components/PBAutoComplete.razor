@@ -159,7 +159,6 @@
         PanelOpen = true;
         HighlightedIndex = 0;
         UpdateActiveOptionId();
-        StateHasChanged();
     }
 
     private void ClosePanel()
@@ -167,7 +166,6 @@
         PanelOpen = false;
         HighlightedIndex = 0;
         ActiveOptionId = null;
-        StateHasChanged();
     }
 
     private async Task OnInputChanged(ChangeEventArgs e)

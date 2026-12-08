@@ -526,7 +526,6 @@ public partial class PBDataGrid<TItem>
         popupKind = PopupKind.None;
         popupPositioned = false;
         if (wasPositioned) await DesignSystemJs.InvokeVoidAsync(JS, "unposition", popup);
-        StateHasChanged();
     }
 
     private async Task AfterRenderPopupsAsync()
