@@ -517,15 +517,23 @@ public partial class PBDataGrid<TItem>
     }
 
     [JSInvokable]
-    public Task ClosePopup() => InvokeAsync(ClosePopupCoreAsync);
+    public Task ClosePopup() => InvokeAsync(async () =>
+    {
+        await ClosePopupCoreAsync();
+        // Outside-click / Escape arrive here from JS, not as a Blazor event handler, so nothing
+        // re-renders the component and the panel would stay on screen. Every other caller of
+        // ClosePopupCoreAsync is a real event handler, which ComponentBase re-renders on its own.
+        StateHasChanged();
+    });
 
     private async Task ClosePopupCoreAsync()
     {
         if (popupKind == PopupKind.None) return;
-        var wasPositioned = popupPositioned;
         popupKind = PopupKind.None;
         popupPositioned = false;
-        if (wasPositioned) await DesignSystemJs.InvokeVoidAsync(JS, "unposition", popup);
+        // Detach the JS listeners/popover before the markup goes away; unposition() is a no-op when
+        // the panel was never positioned (e.g. closed before OnAfterRender ran).
+        await DesignSystemJs.InvokeVoidAsync(JS, "unposition", popup);
     }
 
     private async Task AfterRenderPopupsAsync()
@@ -542,7 +550,6 @@ public partial class PBDataGrid<TItem>
     {
         await ClosePopupCoreAsync();
         await item.Action();
-        StateHasChanged();
     }
 
     private async Task OnMenuKeyDownAsync(KeyboardEventArgs e)
