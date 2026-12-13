@@ -160,7 +160,6 @@ public partial class PBDataGrid<TItem> : IGridDragSource
             filterBuilderRoot = root;
         }
         filterBuilderOpen = true;
-        StateHasChanged();
     }
 
     private FilterNode ToNode(PBGridFilter? filter)

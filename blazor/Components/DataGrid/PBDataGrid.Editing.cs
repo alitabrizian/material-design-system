@@ -125,7 +125,7 @@ public partial class PBDataGrid<TItem>
     {
         if (EditMode == PBGridEditMode.Batch) return await SaveBatchAsync();
         if (editModel is null || editContext is null) return true;
-        if (parseErrors.Count > 0 || !editContext.Validate())
+        if (parseErrors.Count > 0 || !await editContext.ValidateAsync())
         {
             StateHasChanged();
             return false;
@@ -171,7 +171,6 @@ public partial class PBDataGrid<TItem>
             return Task.CompletedTask;
         }
         EndEdit();
-        StateHasChanged();
         return Task.CompletedTask;
     }
 
